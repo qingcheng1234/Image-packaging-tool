@@ -1,0 +1,24 @@
+本程序尽量在文件夹中使用，不要随意修改初始文件的扩展名，但是可以在程序中修改
+
+有getImage函数，可以使用，例如:
+
+getImage("game.map","Home.png",HomeTexture)；
+
+这个是把game.map二进制文件读取叫做Home.png的文件，然后将图片加载到HomeTexture的sf::texture文件中
+
+getImage("game.map",1,HomeTexture)；
+
+这个是把game.map二进制文件读取第一个图片（在图片打包的图片序号ID），然后将图片加载到HomeTexture的sf::texture文件中
+
+重点:这两个都是返回bool 的，如果未找到会返回 false，如果找到会把图片加载到HomeTexture并且返回true
+
+HomeTexture=getImage("game.map","Home.bmp")；
+
+它会找到Home.bmp,而且会直接返回sf::texture类型
+
+HomeTexture=getImage("game.map",5)；
+
+它会找到ID为5的图片,而且会直接返回sf::texture类型
+
+
+总的来说此程序过度依靠sfml图形库，当然打包程序可以照常使用，但是解析代码需要自己编写（如果你就是用的sfml图形库则不用，可以直接使用）
